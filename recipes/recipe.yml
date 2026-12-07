@@ -1,4 +1,3 @@
-# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
 name: bas-os
 description: BasOS custom Linux image
 base-image: ghcr.io/ublue-os/bazzite-nvidia
@@ -9,3 +8,24 @@ modules:
     files:
       - source: system
         destination: /
+
+  - type: rpm-ostree
+    install:
+      - fastfetch
+      - distrobox
+      - neovim
+      - git
+      - btop
+
+  - type: default-flatpaks
+    notify: true
+    system:
+      install:
+        - org.vinegarhq.Sober
+        - org.vinegarhq.Vinegar
+        - org.godotengine.Godot
+        - org.blender.Blender
+        - com.vscodium.codium
+        - com.discordapp.Discord
+
+  - type: signing
